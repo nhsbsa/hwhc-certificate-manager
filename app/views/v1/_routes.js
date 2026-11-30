@@ -868,6 +868,12 @@ router.get(/^\/[^\/]+\/address-lookup$/, function (req, res) {
   req.session.lookupJourney = parsed.lookupJourney || sourceAlias[req.session.lookupSourceRaw] || req.session.lookupJourney || 'hrtppc';
   req.session.data.lookupJourney = req.session.lookupJourney;
 
+  // Entering the lookup from another page resets the flag; follow-up searches keep it
+  if (parsed.source || parsed.returnTo) {
+    req.session.lookupNoImage = parsed.noImage === 'true';
+  }
+  res.locals.noImage = Boolean(req.session.lookupNoImage);
+
   if (parsed.addressSearchPostcode !== undefined) {
     req.session.data.addressSearchPostcode = parsed.addressSearchPostcode;
   }
@@ -1134,6 +1140,7 @@ router.get(/address-lookup-result$/, function (req, res) {
   console.log('FIRST ADDRESS LOOKUP (GET) ' + req.session.lookupJourney );
 
   const journey = req.session.lookupJourney || 'matex';
+  res.locals.noImage = Boolean(req.session.lookupNoImage);
 
   res.render(`v1/${journey}/address-lookup-result`, {
     returnTo: req.session.returnTo

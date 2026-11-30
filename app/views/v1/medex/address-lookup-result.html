@@ -1,12 +1,19 @@
-{% extends 'layout-fullscreen.html' %}
+{% extends 'layout-fullscreen-normal-content.html' if noImage else 'layout-fullscreen.html' %}
 
 {% set pageName = 'Application 2025 11 18 18 12 16N3000049' %}
 
 {% block beforeContent %}
+{% if noImage %}
+{{ backLink({
+href: 'case',
+html: '<span data-ak="B">Back</span>'
+}) }}
+{% else %}
 {{ backLink({
 href: '../dashboard',
 html: '<span data-ak="B">Return to your dashboard</span>'
 }) }}
+{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -39,6 +46,7 @@ html: '<span data-ak="B">Return to your dashboard</span>'
 
     <div class="nhsuk-grid-row">
 
+      {% if not noImage %}
       <!-- ONE HALF -->
       <div class="nhsuk-grid-column-one-half sticky-column">
 
@@ -46,9 +54,10 @@ html: '<span data-ak="B">Return to your dashboard</span>'
         {{ image() }}
 
       </div>
+      {% endif %}
 
-      <!-- ONE HALF -->
-      <div class="nhsuk-grid-column-one-half">
+      <!-- ONE HALF (FULL WIDTH CARD WHEN THERE IS NO SCANNED FORM) -->
+      <div class="{{ 'nhsuk-grid-column-two-thirds' if noImage else 'nhsuk-grid-column-one-half' }}">
 
         <div class="nhsuk-card nhsuk-card--grey">
 
