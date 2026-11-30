@@ -744,6 +744,23 @@ filters.getSupervisorDashboardRows = function (processors) {
   // DRAW ROWS FUNCTION
   //
 
+  function _getQualityControlRow(patient, showChecking) {
+
+    const url = (patient.checkType === 'quality' || patient.feedbackPresent === true)
+      ? patient.certificateType + '/comparison--has-feedback?patientID=' + patient.id
+      : patient.certificateType + '/comparison--no-feedback?patientID=' + patient.id;
+
+    return [
+      { html: '<a class="nhsuk-link nhsuk-link--no-visited-state" href="' + url + '"><strong>' + patient.firstName + ' ' + patient.lastName + '</strong></a><br /><span class="nhsuk-body-s">' + patient.nhsNumber + '</span>' },
+      { html: patient.address.postcode },
+      { html: _getCertificateTypeTextOrTag(patient.certificateType, true) },
+      { html: _getStatusTextOrTag(patient.status, true) + (showChecking ? ' ' + _getStatusTextOrTag('checking', true) : '') },
+      { html: patient.applicationReference || 'Not available' },
+      { html: _getReferenceHtml(patient.certificateReference) }
+    ];
+
+  }
+
   function _drawRows(inputRows, role, processor, processorTable) {
 
     const rows = [];
@@ -1227,19 +1244,7 @@ filters.getSupervisorDashboardRows = function (processors) {
           //{ html: ( checked ) ?  tick + ' Checked' : cross + ' To check' },
           const checked = false; // Forcing everything to be checked on QC view
 
-          const url = (patient.checkType === 'quality' || patient.feedbackPresent === true)
-            ? patient.certificateType + '/comparison--has-feedback?patientID=' + patient.id
-            : patient.certificateType + '/comparison--no-feedback?patientID=' + patient.id;
-
-
-          const obj = [
-            { html: '<a class="nhsuk-link nhsuk-link--no-visited-state" href="' + url + '"><strong>' + patient.firstName + ' ' + patient.lastName + '</strong></a><br /><span class="nhsuk-body-s">' + patient.nhsNumber + '</span>' },
-            { html: patient.address.postcode },
-            { html: _getCertificateTypeTextOrTag(patient.certificateType, true) },
-            { html: _getStatusTextOrTag(patient.status, true) + ' ' + _getStatusTextOrTag('checking', true) },
-            { html: patient.applicationReference || 'Not available' },
-            { html: _getReferenceHtml(patient.certificateReference) }
-          ];
+          const obj = _getQualityControlRow(patient, true);
 
           rows.push(obj);
 
@@ -1260,7 +1265,7 @@ filters.getSupervisorDashboardRows = function (processors) {
   //
   // GET TABLE ROWS FILTER
   //
-  filters.getTableRows = function (patientData, processorTable) {
+  filters.getTableRows = function (patientData, processorTable, qualityControlFormat) {
 
     if (typeof patientData === 'string') {
       patientData = JSON.parse(patientData);
@@ -1355,7 +1360,13 @@ filters.getSupervisorDashboardRows = function (processors) {
     const currentPage = (Number.isInteger(parseInt(this.ctx.data[this.ctx.version].currentPage))) ? parseInt(this.ctx.data[this.ctx.version].currentPage) : 0;
 
     // Process the patients
-    const filteredPatientData = _getFilteredResults(patientData, searchTerms);
+    let filteredPatientData = _getFilteredResults(patientData, searchTerms);
+
+    // Quality control only covers MATEX and MEDEX for now
+    if (qualityControlFormat) {
+      filteredPatientData = filteredPatientData.filter(patient => ['matex', 'medex'].includes(patient.certificateType));
+    }
+
     const sortedPatientData = _getSortedResults(filteredPatientData, sortBy, sortDirection);
     const paginatedPatientData = _getPaginatedResults(sortedPatientData, rowsPerPage, currentPage);
 
@@ -1364,6 +1375,10 @@ filters.getSupervisorDashboardRows = function (processors) {
     // Extras for the rows
     const role = this.ctx.data.role;
     const processor = (this.ctx.data.searchProcessor) ? this.ctx.data.processors[this.ctx.data.searchProcessor] : {};
+
+    if (qualityControlFormat) {
+      return paginatedPatientData.map(patient => _getQualityControlRow(patient, false));
+    }
 
     return _drawRows(paginatedPatientData, role, processor, processorTable);
 

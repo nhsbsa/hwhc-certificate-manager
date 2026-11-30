@@ -1,8 +1,10 @@
-{% macro dateOfBirth( searchDateOfBirth, allowSearchCopyPaste ) %}
+{% macro dateOfBirth( searchDateOfBirth, allowSearchCopyPaste, dateLabel ) %}
 
     {% from "date-input/macro.njk" import dateInput %}
     {% from "details/macro.njk" import details %}
     {% from "summary-list/macro.njk" import summaryList %}
+
+    {% set dateLabel = dateLabel or 'Date of birth' %}
 
     {% if allowSearchCopyPaste === 'true' %}
         {% set hintObj = { html: '<span class="nhsuk-u-font-size-14">You can paste valid dates here, for example 20111996</span>' } %}
@@ -14,7 +16,7 @@
       values: searchDateOfBirth,
       fieldset: {
         legend: {
-          html: '<span data-ak="X">Date of birth</span>',
+          html: '<span data-ak="X">' + dateLabel + '</span>',
           classes: "nhsuk-body"
         }
       },

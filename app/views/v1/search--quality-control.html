@@ -1,0 +1,151 @@
+{% extends 'layout-fullscreen.html' %}
+
+{% set pageName = 'Search for a certificate' %}
+
+{% block beforeContent %}
+{% if data.role === 'backOffice' %}
+{{ backLink({
+href: 'dashboard',
+html: '<span data-ak="B">Back</span>'
+}) }}
+{% elif data.role === 'backOfficeSupervisor' %}
+{{ backLink({
+href: 'dashboard--supervisor',
+html: '<span data-ak="B">Back</span>'
+}) }}
+{% elif data.role === 'qualityControl' %}
+{{ backLink({
+href: 'dashboard--quality-control',
+html: '<span data-ak="B">Back</span>'
+}) }}
+{% endif %}
+{% endblock %}
+
+
+{% block content %}
+
+
+
+{% if data.role === 'callCentre' %}
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+
+    {{ button({
+    html: '<span data-ak="Y">Start HRT PPC application</span>',
+    classes: 'nhsuk-u-float-right',
+    small: true,
+    variant: 'secondary',
+    href: "hrtppc/new-application"
+    }) }}
+
+  </div>
+</div>
+
+{% endif %}
+
+
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+
+
+    <div class="nhsuk-card nhsuk-card--grey">
+      <div class="nhsuk-card__content">
+
+
+        <h1 class="nhsuk-heading-m">{{ pageName }}</h1>
+
+        <form action="search--quality-control" method="post" novalidate>
+
+          <div class="nhsuk-grid-row">
+
+            <div class="nhsuk-grid-column-one-third">
+              {{ input({
+              label: {
+              html: '<span data-ak="Z">Application or certificate reference</span>'
+              },
+              id: 'searchCertificateReference',
+              name: 'searchCertificateReference',
+              value: data.searchCertificateReference
+              }) }}
+            </div>
+
+            <div class="nhsuk-grid-column-one-third">
+              {{ input({
+              label: {
+              html: '<span data-ak="S">First name</span>'
+              },
+              id: 'searchFirstName',
+              name: 'searchFirstName',
+              value: data.searchFirstName
+              }) }}
+            </div>
+
+            <div class="nhsuk-grid-column-one-third">
+              {{ input({
+              label: {
+              html: '<span data-ak="A">Last name</span>'
+              },
+              id: 'searchLastName',
+              name: 'searchLastName',
+              value: data.searchLastName
+              }) }}
+            </div>
+
+          </div>
+
+
+
+
+          <div class="nhsuk-grid-row">
+            <div class="nhsuk-grid-column-one-third">
+
+              {% from './macros/date-of-birth.njk' import dateOfBirth %}
+              {{ dateOfBirth( data.searchDateOfBirth, data[version].allowSearchCopyPaste ) }}
+
+            </div>
+
+            <div class="nhsuk-grid-column-one-third">
+              {{ input({
+              label: {
+              html: '<span data-ak="C">Postcode</span>'
+              },
+              id: 'searchPostcode',
+              name: 'searchPostcode',
+              classes: 'nhsuk-input--width-10',
+              value: data.searchPostcode
+              }) }}
+            </div>
+
+
+          </div>
+
+
+          <div class="nhsuk-grid-row">
+            <div class="nhsuk-grid-column-full">
+
+              {{ button({
+              html: '<span data-ak="I">Search</span>'
+              }) }}
+
+              {{ button({
+              html: '<span data-ak="R">Reset</span>',
+              href: 'reset-search',
+              classes: 'nhsuk-button--secondary nhsuk-button--small nhsuk-u-float-right'
+              }) }}
+
+            </div>
+          </div>
+
+
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

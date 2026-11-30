@@ -171,6 +171,11 @@ router.post(/access-keys/, function (req, res) {
   res.redirect(destination);
 });
 
+router.post(/search--quality-control/, function (req, res) {
+  req.session.data[res.locals.version].currentPage = 0;
+  res.redirect('search-results--quality-control');
+});
+
 router.post(/search/, function (req, res) {
   //console.log( search );
   const destination = 'search-results';
