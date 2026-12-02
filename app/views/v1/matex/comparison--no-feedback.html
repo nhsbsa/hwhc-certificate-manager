@@ -24,7 +24,7 @@
 
       <h1 class="nhsuk-heading-m">{{ pageName }} {{ patient.certificateReference or '95 311 581 185' }}
         {{ (patient.certificateType or 'matex') | getCertificateTypeTextOrTag( true ) | safe }}
-        {{ (patient.status or 'processing') | getStatusTextOrTag( true ) | safe }}{% if patient.checking === true %} {{ 'checking' | getStatusTextOrTag( true ) | safe }}{% endif %}
+        {{ (patient.status or 'processing') | getStatusTextOrTag( true ) | safe }}
       </h1>
 
     </div>
