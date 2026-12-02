@@ -8,18 +8,14 @@
   <div class="nhsuk-grid-column-full">
     <div class="nhsuk-card">
       <div class="nhsuk-card__content">
-        <h1 class="nhsuk-heading-m">{{ pageName }}</h1>
+        <h1 class="nhsuk-heading-m">Enter a processing date and download a sample of applications to be checked</h1>
 
-        {{ insetText({
-          id: 'to-check',
-          html: '<span class="inner">Enter or paste a date and download a sample of applications to be quality checked</span>',
-          classes: 'nhsuk-inset-text--summary'
-        }) }}
+ 
 
         <div class="nhsuk-grid-row">
           <div class="nhsuk-grid-column-one-half">
             {% from './macros/date-of-birth.njk' import dateOfBirth %}
-            {{ dateOfBirth(data.searchDateOfBirth, data[version].allowSearchCopyPaste, 'Processing date') }}
+            {{ dateOfBirth(data.searchDateOfBirth, data[version].allowSearchCopyPaste, ' ') }}
 
             <div class="nhsuk-button-group">
               {{ button({
@@ -28,7 +24,7 @@
               }) }}
 
                 {{ button({
-                html: '<span data-ak="I">Search for a cerificate</span>',
+                html: '<span data-ak="I">Search for a certificate</span>',
                 href: 'search--quality-control',
                 variant: 'secondary'
               }) }}
