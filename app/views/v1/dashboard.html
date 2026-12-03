@@ -2,8 +2,8 @@
 
 {% set pageName = 'Paper application processing' %}
 
-{% set checkingRows = '' | getPatientData | getCheckingTableRows %}
-{% set processingRows = '' | getPatientData | getProcessingTableRows %}
+{% set checkingRows = '' | getPatientData | getCheckingTableRows(true) %}
+{% set processingRows = '' | getPatientData | getProcessingTableRows(true) %}
 
 {% block content %}
 
@@ -84,8 +84,7 @@
         { text: 'Date of birth' },
         { text: 'Type' },
 
-        { text: 'Application reference' },
-        { text: 'Certificate reference'}
+        { text: 'Application reference' }
         ],
         rows: checkingRows
         }) }}
@@ -122,8 +121,7 @@
         { text: 'Date of birth' },
         { text: 'Type' },
 
-        { text: 'Application reference' },
-        { text: 'Certificate reference'}
+        { text: 'Application reference' }
         ],
         rows: processingRows
         }) }}

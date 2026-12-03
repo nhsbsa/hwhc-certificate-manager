@@ -922,7 +922,7 @@ filters.getSupervisorDashboardRows = function (processors) {
   //
   // GET PROCESSING TABLE ROWS
   //
-  filters.getProcessingTableRows = function (patientData) {
+  filters.getProcessingTableRows = function (patientData, hideCertificateReference) {
 
     if (typeof patientData === 'string') {
       patientData = JSON.parse(patientData);
@@ -979,7 +979,7 @@ filters.getSupervisorDashboardRows = function (processors) {
           { html: _getCertificateTypeTextOrTag(patient.certificateType, true) },
           { html: patient.applicationReference || 'Not available' },
           { html: _getReferenceHtml(patient.certificateReference) }
-        ]);
+        ].slice(0, hideCertificateReference ? -1 : undefined));
       }
 
       processingIndex++;
@@ -1037,7 +1037,7 @@ filters.getSupervisorDashboardRows = function (processors) {
 
   //
   //
-  filters.getCheckingTableRows = function (patientData) {
+  filters.getCheckingTableRows = function (patientData, hideCertificateReference) {
 
     if (typeof patientData === 'string') {
       patientData = JSON.parse(patientData);
@@ -1098,7 +1098,7 @@ filters.getSupervisorDashboardRows = function (processors) {
             
             { html: patient.applicationReference || 'Not available' },
             { html: _getReferenceHtml(patient.certificateReference) }
-          ]);
+          ].slice(0, hideCertificateReference ? -1 : undefined));
         }
 
         checkingIndex++;
