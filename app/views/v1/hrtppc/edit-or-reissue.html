@@ -37,7 +37,37 @@
   or patient.address.postcode %}
 
   
-{% set fulfilment = patient.certificateFulfilment or data['editHRT.certificateFulfilment'] or "email" %}
+{% if patient.channel === 'Paper' %}
+  {% set isDigital = false %}
+  {% set fulfilment = patient.certificateFulfilment or data['editHRT.certificateFulfilment'] or "post" %}
+  {% set fulfilmentKey %}
+    Certificate fulfilment
+  {% endset %}
+  {% set fulfilmentValue %}
+    {{ radios({
+      idPrefix: "certificate-fulfilment",
+      name: "editHRT.certificateFulfilment",
+      classes: "nhsuk-radios--inline summary-list-radios",
+      items: [
+        {
+          value: "email",
+          html: '<span data-ak="L">Email</span>',
+          checked: fulfilment == "email"
+        },
+        {
+          value: "post",
+          html: '<span data-ak="N">Post</span>',
+          checked: fulfilment == "post"
+        }
+      ]
+    }) }}
+  {% endset %}
+{% else %}
+  {% set isDigital = true %}
+  {% set fulfilment = "email" %}
+  {% set fulfilmentKey %}{% endset %}
+  {% set fulfilmentValue %}{% endset %}
+{% endif %}
 
 {% if fulfilment == "email" %}
   {% set isEmail = true %}
@@ -229,27 +259,11 @@
                 },
                 {
                   key: { 
-                    text: "Certificate fulfilment" 
+                    text: fulfilmentKey | safe
                   },
                   value: {
                     classes: "fulfilment-value",
-                    html: radios({
-                      idPrefix: "certificate-fulfilment",
-                      name: "editHRT.certificateFulfilment",
-                      classes: "nhsuk-radios--inline summary-list-radios",
-                      items: [
-                        { 
-                          value: "email", 
-                          html: '<span data-ak="L">Email</span>',
-                          checked: isEmail
-                        },
-                        { 
-                          value: "post", 
-                          html: '<span data-ak="N">Post</span>',
-                          checked: isPost
-                        }
-                      ]
-                    })
+                    html: fulfilmentValue | safe
                   }
                 },
                 {
