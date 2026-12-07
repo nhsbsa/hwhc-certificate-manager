@@ -3,12 +3,12 @@
 {% set filteredRows = '' | getPatientData | getTableRows(false, true) %}
 {% set pageName = '' | getSearchTitle %}
 
-{% block beforeContent %}
+ {% block beforeContent %}
   {{ backLink({
       href: 'search--quality-control',
       html: '<span data-ak="B">Back</span>'
     }) }}
-{% endblock %}
+{% endblock %} 
 
 {% block content %}
 
