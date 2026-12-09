@@ -79,23 +79,8 @@
 
 <div class="nhsuk-table__caption-wrapper nhsuk-u-margin-bottom-3">
   <h2 id="processorTableCaption" class="nhsuk-table__caption nhsuk-heading-m nhsuk-u-display-inline-block">
-    Applications processors working today
+    All application processors
   </h2>
-
-  <div class="nhsuk-button-group nhsuk-button-group--small nhsuk-u-float-right">
-    {{ button({
-      text: "Show processors working today",
-      small: true,
-      attributes: { id: 'showWorkingToday', 'aria-pressed': 'true' }
-    }) }}
-
-    {{ button({
-      text: "Show all processors",
-      small: true,
-      variant: "secondary",
-      attributes: { id: 'showAllProcessors', 'aria-pressed': 'false' }
-    }) }}
-  </div>
 </div>
 
             {{ table({
@@ -131,9 +116,6 @@
 
   <script>
   document.addEventListener('DOMContentLoaded', function () {
-    const caption = document.getElementById('processorTableCaption');
-    const buttonToday = document.getElementById('showWorkingToday');
-    const buttonAll = document.getElementById('showAllProcessors');
     const table = document.querySelector('.patient-table');
 
     if (!table) return;
@@ -148,8 +130,6 @@ const extraRows = [
 
     extraRows.forEach(function (processor) {
       const row = document.createElement('tr');
-      row.dataset.extraProcessor = 'true';
-      row.hidden = true;
 
       const firstCell = document.createElement('th');
       firstCell.setAttribute('scope', 'row');
@@ -192,40 +172,6 @@ if (totalRow) {
   tbody.appendChild(row);
 }
     });
-
-    function setMode(showAll) {
-      if (caption) {
-        caption.textContent = showAll ? 'All application processors' : 'Applications processors working today';
-      }
-
-      if (buttonToday) {
-        buttonToday.setAttribute('aria-pressed', String(!showAll));
-        buttonToday.classList.toggle('nhsuk-button--secondary', showAll);
-      }
-
-      if (buttonAll) {
-        buttonAll.setAttribute('aria-pressed', String(showAll));
-        buttonAll.classList.toggle('nhsuk-button--secondary', !showAll);
-      }
-
-      tbody.querySelectorAll('[data-extra-processor="true"]').forEach(function (row) {
-        row.hidden = !showAll;
-      });
-    }
-
-    if (buttonToday) {
-      buttonToday.addEventListener('click', function () {
-        setMode(false);
-      });
-    }
-
-    if (buttonAll) {
-      buttonAll.addEventListener('click', function () {
-        setMode(true);
-      });
-    }
-
-    setMode(false);
   });
 </script>
 {% endblock %}

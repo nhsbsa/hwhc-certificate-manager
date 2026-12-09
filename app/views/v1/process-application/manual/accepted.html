@@ -1,71 +1,60 @@
 {% extends 'layout-fullscreen-normal-content.html' %}
 
-{% set pageName = 'Manual application' %}
-
-{% block beforeContent %}
-{{ backLink({
-href: '../../dashboard',
-html: '<span data-ak="B">Return to your dashboard</span>'
-}) }}
-{% endblock %}
+{% set pageName = 'Certificate issued' %}
+{% set firstName = data.approvedFirstName or data.imageFirstName or 'John' %}
+{% set lastName = data.approvedLastName or data.imageLastName or 'Smith' %}
+{% set fullName = firstName ~ ' ' ~ lastName %}
+{% set certificateReference = data.certificateReference or '9765 136 085' %}
 
 {% block content %}
 
 <div class="nhsuk-grid-row">
-  <div class="nhsuk-grid-column-one-half">
-    <h1 class="nhsuk-heading-m">{{ pageName }}
-      {{ data.certificateType | getCertificateTypeTextOrTag( true ) | safe }}
-      {{ 'accepted' | getStatusTextOrTag( true ) | safe }}</h1>
-  </div>
-
-</div>
-
-<div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
 
+    {{ panel({
+      titleText: pageName,
+      text: 'This certificate is now active and has been issued.'
+    }) }}
 
+    <div class="nhsuk-card nhsuk-card--grey">
+      <div class="nhsuk-card__content">
 
+        <h2 class="nhsuk-heading-m">Certificate details</h2>
 
-
-
-    <div class="nhsuk-panel">
-      <h1 class="nhsuk-panel__title ">
-        Certificate issued
-      </h1>
-
-      <p class="nhsuk-body">
-        This certificate is now active and has been issued.
-      </p>
-      <p class="nhsuk-body-s nhsuk-u-margin-bottom-0">Name:</p>
-      <h2 class="nhsuk-u-padding-top-0">
-        {{ data.approvedFirstName }} {{ data.approvedLastName }}
-      </h2>
-
-      <p class="nhsuk-body-s nhsuk-u-margin-bottom-0">Certificate number:</p>
-      <h2 class="nhsuk-u-padding-top-0">
-       9765 136 085
-      </h2>
+        {{ summaryList({
+          rows: [
+            {
+              key: { text: 'Type' },
+              value: { html: (data.certificateType or 'matex') | getCertificateTypeTextOrTag( true ) }
+            },
+            {
+              key: { text: 'Name' },
+              value: { text: fullName }
+            },
+            {
+              classes: 'nhsuk-summary-list__row--no-border',
+              key: { text: 'Reference' },
+              value: { text: certificateReference }
+            }
+          ]
+        }) }}
+      </div>
     </div>
 
     <div class="nhsuk-button-group">
       {{ button({
-      html: '<span data-ak="I">New manual application</span>',
-      href: '/v1/process-application/new-application'
+        html: '<span data-ak="I">New manual application</span>',
+        href: '/v1/process-application/new-application'
       }) }}
-
 
       {{ button({
-      html: '<span data-ak="K">Return to dashboard</span>',
-      classes: 'nhsuk-button--secondary',
-      href: '/v1/dashboard'
+        html: '<span data-ak="K">Return to dashboard</span>',
+        classes: 'nhsuk-button--secondary',
+        href: '/v1/dashboard'
       }) }}
-
     </div>
 
   </div>
-
-
 </div>
-
 
 {% endblock %}
